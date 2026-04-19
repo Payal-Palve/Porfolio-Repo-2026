@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --primary: #3DC2EC;
+  --primary-foreground: #0D1164;
+  --sidebar-primary: #3DC2EC;
+  --sidebar-primary-foreground: #0D1164;
+  --chart-1: #3DC2EC;
+  --chart-2: #B13BFF;
+  --chart-3: #F97300;
+  --chart-4: #3DC2EC;
+  --chart-5: #B13BFF;
+  --radius: 0.65rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.235 0.015 65);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.235 0.015 65);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.235 0.015 65);
+  --secondary: oklch(0.98 0.001 286.375);
+  --secondary-foreground: oklch(0.4 0.015 65);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: #B13BFF;
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.623 0.214 259.815);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.235 0.015 65);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.623 0.214 259.815);
+}
+
+.dark {
+  --primary: #3DC2EC;
+  --primary-foreground: #0D1164;
+  --sidebar-primary: #3DC2EC;
+  --sidebar-primary-foreground: #0D1164;
+  --background: #0B192C;
+  --foreground: #E8E8FF;
+  --card: #1A2E4A;
+  --card-foreground: #E8E8FF;
+  --popover: #1A2E4A;
+  --popover-foreground: #E8E8FF;
+  --secondary: #2A3F5F;
+  --secondary-foreground: #B0C4FF;
+  --muted: #3A5A8F;
+  --muted-foreground: #8FA3D0;
+  --accent: #B13BFF;
+  --accent-foreground: #FFFFFF;
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #2A3F5F;
+  --input: #1A2E4A;
+  --ring: #3DC2EC;
+  --chart-1: #3DC2EC;
+  --chart-2: #B13BFF;
+  --chart-3: #F97300;
+  --chart-4: #3DC2EC;
+  --chart-5: #B13BFF;
+  --sidebar: #1A2E4A;
+  --sidebar-foreground: #E8E8FF;
+  --sidebar-accent: #3DC2EC;
+  --sidebar-accent-foreground: #0B192C;
+  --sidebar-border: #2A3F5F;
+  --sidebar-ring: #3DC2EC;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Portfolio-specific styles */
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent;
+  }
+
+  .neon-glow {
+    @apply shadow-lg shadow-cyan-500/50;
+  }
+
+  .neon-glow-purple {
+    @apply shadow-lg shadow-purple-500/50;
+  }
+
+  .neon-glow-orange {
+    @apply shadow-lg shadow-orange-500/50;
+  }
+
+  .section-divider {
+    @apply relative py-12 md:py-20;
+  }
+
+  .skill-card {
+    @apply bg-card text-card-foreground rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/30 border border-border hover:border-cyan-500/50;
+  }
+
+  .project-card {
+    @apply bg-card text-card-foreground rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/30 border border-border hover:border-purple-500/50;
+  }
+
+  .profile-circle {
+    @apply w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-transparent bg-gradient-to-br from-cyan-400 to-purple-500 p-1;
+  }
+
+  .profile-circle-inner {
+    @apply w-full h-full rounded-full overflow-hidden bg-background;
+  }
+
+  .cta-button {
+    @apply px-8 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-105;
+  }
+
+  .tech-badge {
+    @apply inline-block px-4 py-2 bg-secondary text-secondary-foreground rounded-full text-sm font-medium border border-border transition-all duration-300 hover:border-cyan-500/50 hover:shadow-md hover:shadow-cyan-500/30;
+  }
+}
